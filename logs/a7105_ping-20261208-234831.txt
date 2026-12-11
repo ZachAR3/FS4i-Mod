@@ -1,0 +1,12 @@
+passive 300 ms: SCS toggles=0 SCK toggles=0 (levels SCS=0 SCK=0 SDIO=0)
+
+register dump (power-on state, 0x05 FIFO skipped):
+  00: 18 00 00 00 00 -- 00 00 00 00 00 00 00 F5 00 00
+  10: 9E 4B 00 00 00 00 00 00 04 00 00 00 00 A1 00 00
+  20: 00 00 16 1F 00 0C 00 06 00 00 00 00 00 00 00 00
+  30: 00 0F 00
+ID before reset: 00 00 00 00
+ID write 54 75 C5 2A -> read 54 75 C5 2A  OK
+ID write AA 55 0F F0 -> read AA 55 0F F0  OK
+
+RESULT: PASS - ESP32 controls the A7105

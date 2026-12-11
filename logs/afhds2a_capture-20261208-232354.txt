@@ -1,0 +1,16 @@
+packet types seen: {}  short/partial 0x05 writes: 8
+TX IDs: {}
+RX IDs: {}
+
+hop channel writes per chunk (in order):
+  0 []
+  0 []
+  0 []
+  0 []
+  0 []
+  0 []
+  0 []
+  0 []
+
+distinct hop channels (0): []
+RESULT: no clean cycle found in one chunk (see per-chunk lists; may be pseudo-random ordering)

@@ -1,0 +1,5 @@
+A7105 init OK (VCO cal ch0=14 chA0=12), ID check: 54 75 C5 2A
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "<string>", line 162, in <module>
+TypeError: unexpected keyword argument 'idle_level'

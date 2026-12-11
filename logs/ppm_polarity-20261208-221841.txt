@@ -1,0 +1,31 @@
+captured 80 level periods
+LEVEL 0 for   418 us
+LEVEL 1 for  1087 us
+LEVEL 0 for   405 us
+LEVEL 1 for  1091 us
+LEVEL 0 for   404 us
+LEVEL 1 for  1514 us
+LEVEL 0 for   404 us
+LEVEL 1 for  1164 us
+LEVEL 0 for   406 us
+LEVEL 1 for 11518 us
+LEVEL 0 for   390 us
+LEVEL 1 for  1111 us
+LEVEL 0 for   404 us
+LEVEL 1 for  1085 us
+LEVEL 0 for   409 us
+LEVEL 1 for  1515 us
+LEVEL 0 for   410 us
+LEVEL 1 for  1159 us
+LEVEL 0 for   380 us
+LEVEL 1 for 11525 us
+LEVEL 0 for   405 us
+LEVEL 1 for  1110 us
+LEVEL 0 for   385 us
+LEVEL 1 for  1109 us
+LEVEL 0 for   406 us
+LEVEL 1 for  1502 us
+LEVEL 0 for   411 us
+LEVEL 1 for  1164 us
+LEVEL 0 for   380 us
+RESULT: IDLE_LEVEL = 1   PULSE_US = 406   (separator pulses min 379 / max 418 us, 40 samples)

@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned to the exact toolchain this firmware was verified with. build-std needs rust-src;
+# fw.sh sets RUSTC_BOOTSTRAP=1 so this release toolchain accepts the unstable build-std flag.
+# (nightly 2026-12-07 can't compile std for ESP-IDF: libc stat field mismatch.)
+channel = "1.97.0"
+components = ["rust-src"]

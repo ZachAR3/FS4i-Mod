@@ -1,0 +1,33 @@
+   30B  06 CC 8B 04 01 FF FF FF FF C0 E0 38 0C 00 7C 0F 60 7B 03 D8 1E C0 F6 07 B0 3D 81 ED 0E C1
+   30B  06 99 0C 00 1F FF FF FF FC 0E 00 60 08 00 7C 0F 60 7B 03 C0 76 03 B0 1D 80 EC 07 64 F6 07
+    1B  E0
+   30B  06 99 0C 00 1F FF FF FF FC 0E 00 60 08 00 7C 0F 60 7B 03 D8 1E C0 F6 07 B0 3D 81 ED 9E C1
+   30B  0B 32 1C 20 0F FF FF FF FE 07 00 30 04 00 3E 07 B0 3D 81 EC 0F 60 7B 03 D8 1E C0 F6 DF 03
+    1B  E0
+    1B  E0
+    1B  E0
+    1B  E0
+   30B  06 CC 8B 04 01 FF FF FF FF C0 E0 38 0C 00 7C 0F 60 7B 03 D8 1E C0 F6 07 B0 3D 81 ED 0E C1
+    1B  E0
+chunk 0: 16699 edges in 103 ms, 12 transactions, 0 hops
+chunk 1: 16678 edges in 103 ms, 7 transactions, 1 hops
+chunk 2: 16521 edges in 102 ms, 12 transactions, 2 hops
+chunk 3: 16831 edges in 103 ms, 13 transactions, 0 hops
+chunk 4: 17085 edges in 103 ms, 6 transactions, 0 hops
+chunk 5: 16516 edges in 102 ms, 14 transactions, 2 hops
+
+transaction byte-lengths seen: [(1, 41), (2, 5), (30, 18)]
+packet types: {}
+TX ID: {}
+RX ID: {}
+
+hop channel order per chunk:
+  
+  8C
+  8C 8C
+  
+  
+  8C 8C
+
+distinct hop channels (1): 8C
+RESULT: no full cycle inside one chunk; 1 distinct channels seen (see order lists)

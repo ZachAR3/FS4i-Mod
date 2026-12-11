@@ -1,0 +1,23 @@
+edge buffer 20000 bytes
+chunk 0: 16496 edges in 102 ms, 9 transactions, 1 hops
+chunk 1: 16507 edges in 102 ms, 13 transactions, 1 hops
+chunk 2: 17108 edges in 103 ms, 9 transactions, 1 hops
+chunk 3: 17104 edges in 103 ms, 14 transactions, 1 hops
+chunk 4: 17131 edges in 103 ms, 12 transactions, 2 hops
+chunk 5: 17101 edges in 103 ms, 11 transactions, 0 hops
+
+transaction byte-lengths seen: [(1, 46), (2, 6), (30, 16)]
+packet types: {}
+TX ID: {}
+RX ID: {}
+
+hop channel order per chunk:
+  8C
+  8C
+  8C
+  8C
+  8C 8C
+  
+
+distinct hop channels (1): 8C
+RESULT: no full cycle inside one chunk; 1 distinct channels seen (see order lists)

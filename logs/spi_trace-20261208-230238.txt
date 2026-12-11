@@ -1,0 +1,16 @@
+captured 16000 samples in 8192 us (0.51 us/sample, viper)
+GPIO0:  86% high,     7 transitions
+GPIO1:   2% high,   672 transitions
+GPIO4:  24% high,   120 transitions
+
+CS test (toggles of the other lines while candidate is low / high):
+  GPIO0 as CS: 100% of other-line toggles occur while it is LOW (low 13% of time)
+  GPIO1 as CS: 100% of other-line toggles occur while it is LOW (low 97% of time)
+  GPIO4 as CS:  54% of other-line toggles occur while it is LOW (low 75% of time)
+
+trace from sample 0 ('#'=1 '.'=0), 120 samples:
+GPIO0  ...........................................#########################################....................................
+GPIO1  ....#....#....#....#....#....#....#....#....................................................#....#....#....#....#....#..
+GPIO4  ...###############............................................................................................##########
+
+RESULT: chip-select is most likely GPIO0 (idles high, other lines toggle while it is low)

@@ -1,0 +1,14 @@
+cycles grabbed: 150  transactions with partial bytes (ignored): 0
+
+== transaction kinds (count, {length: count}) ==
+  RST_WRPTR        150  {1: 150}
+  TX               150  {1: 150}
+  WR 05            150  {38: 150}
+  WR 0F            150  {2: 150}
+
+== packet types written to FIFO (WR 05) ==
+  type 58 x150: 05 58 C4 2B 04 00 FF FF FF FF DA 05 D2 05 92 06 10 06 DC 05 DC 05 DC 05 DC 05 DC 05 DC 05 DC 05 DC 05 DC 55 DC 05
+
+== other transactions (distinct examples) ==
+
+RESULT: 4 kinds; reads/RX seen: none (TX-only, no telemetry listening)

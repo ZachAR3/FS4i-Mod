@@ -1,0 +1,24 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/icon="res://icon.svg"
+config/name="FSi4-TX"
+config/description="Companion app for the ESP32-C3 FS-i4 transmitter (Bluetooth)"
+run/main_scene="res://Scenes/Main.tscn"
+config/features=PackedStringArray("4.5")
+
+[autoload]
+Link="*res://Scripts/Link.gd"
+
+[display]
+window/size/viewport_width=480
+window/size/viewport_height=900
+window/handheld/orientation=1
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true

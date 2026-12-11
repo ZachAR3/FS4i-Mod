@@ -1,0 +1,11 @@
+[config]
+
+name="FSBLE"
+binary_type="local"
+binary="fsble.aar"
+
+[dependencies]
+
+local=[]
+remote=[]
+custom_maven_repos=[]

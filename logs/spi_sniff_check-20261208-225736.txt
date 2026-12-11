@@ -1,0 +1,30 @@
+Passive SPI sniff: SDIO=GPIO0 SCS=GPIO1 SCK=GPIO4 (+GPIO2 probe), PPM=GPIO3
+hits are out of 25 re-arms per 500 ms; idle = % of samples reading 1
+
+SDIO(0): 25/25 idle1= 98% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 151
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 153
+SDIO(0): 25/25 idle1= 98% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 152
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 150
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 151
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 153
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 14% | pin2?(2):  0/25 idle1=  0% | PPM edges 153
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 151
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 150
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 153
+SDIO(0): 25/25 idle1= 98% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 154
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 154
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 152
+SDIO(0): 25/25 idle1=100% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 16% | pin2?(2):  0/25 idle1=  0% | PPM edges 152
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 14% | pin2?(2):  0/25 idle1=  0% | PPM edges 152
+SDIO(0): 25/25 idle1=100% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 151
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 15% | pin2?(2):  0/25 idle1=  0% | PPM edges 154
+SDIO(0): 25/25 idle1= 99% | SCS(1): 25/25 idle1=  0% | SCK(4): 25/25 idle1= 14% | pin2?(2):  0/25 idle1=  0% | PPM edges 151
+
+=== SUMMARY over 18 windows ===
+SDIO   GPIO0: active in 100% of re-arms, idles 1 (99% high)
+SCS    GPIO1: active in 100% of re-arms, idles 0 (0% high)
+SCK    GPIO4: active in 100% of re-arms, idles 0 (15% high)
+pin2?  GPIO2: active in   0% of re-arms, idles 0 (0% high)
+PPM    GPIO3: edges in 18/18 windows
+WARN: SCS doesn't idle HIGH (expected 1)
+RESULT: PASS

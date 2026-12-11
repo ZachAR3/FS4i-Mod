@@ -1,0 +1,11 @@
+captured 16000 samples, 0.35 us/sample, triggered=True
+
+=== A: CS=GPIO0 SCK=GPIO1 ===
+transactions: 1, whole-byte: 100%, bit-count histogram (bits:count): [(8, 1)]
+    8 bits | D0                                                                       | TX
+
+=== B: CS=GPIO1 SCK=GPIO0 ===
+transactions: 243, whole-byte: 0%, bit-count histogram (bits:count): [(0, 242), (1, 1)]
+    1 bits |                                                                          | (not whole bytes)
+
+RESULT: A is correct -> CS(SCS)=GPIO0, SCK=GPIO1, SDIO=GPIO4 (100% whole bytes vs 0%)

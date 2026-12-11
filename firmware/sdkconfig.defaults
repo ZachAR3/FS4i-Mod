@@ -1,0 +1,33 @@
+# Two app slots for over-the-air updates: partitions.csv is passed to espflash at flash time
+# (esp-idf-sys: do NOT set CONFIG_PARTITION_TABLE_CUSTOM here, see its README).
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+
+# A new image must call mark_running_slot_valid() or the bootloader rolls back to the old one
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Console on the native USB port (/dev/ttyACM0)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=12000
+CONFIG_ESP_TIMER_TASK_STACK_SIZE=4096
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# Packet timer task: keep it at the top priority so radio timing holds
+CONFIG_ESP_TIMER_TASK_AFFINITY_CPU0=y
+CONFIG_FREERTOS_HZ=1000
+
+# Bluetooth LE (NimBLE host) for the app link and the SIM gamepad
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLE_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=7000
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+# Wi-Fi + BLE together in CONFIG mode
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
+# Bluetooth radio off between its events (it stays powered the whole time otherwise)
+CONFIG_BT_CTRL_MODEM_SLEEP=y
+CONFIG_BT_CTRL_MODEM_SLEEP_MODE_1=y
+CONFIG_BT_CTRL_LPCLK_SEL_MAIN_XTAL=y
