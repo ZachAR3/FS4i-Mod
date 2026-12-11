@@ -44,5 +44,14 @@ Wi-Fi and update passwords live in `firmware/src/secrets.rs` (copy `secrets.rs.e
 ## App
 See `app/README.md`.
 
+## Credits
+- [DIY-Multiprotocol-TX-Module](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module): the AFHDS 2A side of the
+  firmware is adapted from its `AFHDS2A_a7105.ino` (A7105 register table, bind sequence, hop channel calculation,
+  settings / failsafe packets, frequency fine-tuning)
+- [EdgeTX](https://github.com/EdgeTX/edgetx) / OpenTX: the expo curve shape and some of the rate presets in the app
+- [esp-idf-svc](https://github.com/esp-rs/esp-idf-svc) and [esp32-nimble](https://github.com/taks/esp32-nimble): ESP-IDF and Bluetooth from Rust
+- [Godot](https://github.com/godotengine/godot): the app
+
 ## License
-GPL-3.0-or-later (the A7105 register table comes from DIY-Multiprotocol-TX-Module).
+- `firmware/`: GPL-3.0-or-later (`firmware/LICENSE`), because it builds on DIY-Multiprotocol-TX-Module which is GPL-3
+- Everything else (app, tools, docs, logs): MIT (`LICENSE`)

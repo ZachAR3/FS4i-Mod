@@ -3,7 +3,7 @@ name = "fsi4-tx"
 version = "0.1.0"
 edition = "2021"
 description = "ESP32-C3 replacement RF firmware for the FlySky FS-i4 / Reely HT-4 (AFHDS 2A via A7105)"
-license = "GPL-3.0-or-later"   # A7105 register table from DIY-Multiprotocol-TX-Module (GPL-3)
+license = "GPL-3.0-or-later"   # adapted from DIY-Multiprotocol-TX-Module (GPL-3), see ../README.md
 
 [[bin]]
 name = "fsi4-tx"
