@@ -11,6 +11,8 @@ config/features=PackedStringArray("4.5")
 
 [autoload]
 Link="*res://Scripts/Link.gd"
+Globals="*res://Scripts/Globals.gd"
+Tools="*res://Scripts/Tools.gd"
 
 [display]
 window/size/viewport_width=480

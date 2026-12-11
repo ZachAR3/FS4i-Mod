@@ -2,7 +2,10 @@
 
 Talks to the transmitter over Bluetooth LE (see `../PROTOCOL.md`). Pages: Live, Model, Radio, System.
 
-- `Scripts/Main.gd`: the whole UI, built in code
+- `Scenes/Main.tscn` + `Scripts/Main.gd`: the frame (header, nav, save bar) and the Link callbacks
+- `Scenes/Pages/` + `Scripts/Pages/`: one scene and script per page, each builds its UI in code
+- `Scripts/Globals.gd`: the `Globals` autoload, state shared between pages
+- `Scripts/Tools.gd`: the `Tools` autoload, UI building blocks, toast, confirm, send
 - `Scripts/Link.gd`: the `Link` autoload, JSON lines to and from the transmitter
 - `Scripts/TransportFsble.gd` + `android_plugin/`: our own Bluetooth plugin (FSBLE)
 - `Scripts/UI/`: theme and custom widgets
