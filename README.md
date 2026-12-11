@@ -1,57 +1,71 @@
-# FS4ITransmitter
+# FS4i-Mod
 
-Replacement RF brain for a FlySky FS-i4 / Reely HT-4: an ESP32-C3 reads the stock sticks (PPM),
-runs its own mixer and drives the radio's A7105 module directly (AFHDS 2A). An Android app
-configures it over Bluetooth.
+Replaces the RF brain of a FlySky FS-i4 (also sold as the Reely HT-4) with an ESP32-C3. The ESP32 reads the stock
+sticks over PPM, runs its own mixer and drives the radio's A7105 module directly (AFHDS 2A), so it still works with
+the normal receivers. An Android app sets everything up over Bluetooth.
 
-## Layout
-- `firmware/`: the ESP32-C3 firmware (Rust, ESP-IDF). `fw.sh` builds and flashes it
-- `app/`: the Android app (Godot 4, plus a small Java Bluetooth plugin)
-- `tools/ble_client.py`: PC test client for the Bluetooth link
-- `tools/analyze_hops.py`: rebuilds the hop table from `logs/afhds2a_hops-*.txt`
-- `logs/`: captures of the stock radio from before U5 was cut (can't be redone). `fw.sh log` saves FLY session logs here too
-- `PROTOCOL.md`: the app link (JSON lines over Bluetooth)
-- `STOCK_RADIO.md`: what the stock radio sends, and the wiring
+![The mod](Images/Mod.webp)
 
-## Modes
-- **FLY**: sticks -> mixer -> radio. The app link runs alongside
-- **SIM**: radio off, the transmitter is a Bluetooth gamepad for simulators
-- **CONFIG**: radio off, Wi-Fi on for firmware updates
+## Wiring
+The board is an ESP32-C3 with the built in 0.42" OLED.
 
-Pick one with a power-on stick combo (see `firmware/src/config.rs`) or from the app's System page.
+- Power: a diode from the positive (top) leg of the power switch to 5V on the ESP32
+- PPM: a jumper from the far right pin of the 3 pin trainer header to GPIO 3
+- The 6 pin RF module header, left to right:
+
+| Pad | ESP32-C3 |
+|---|---|
+| GND | GND |
+| 3.3V | skip |
+| SDIO | GPIO 4 |
+| GIO1 | skip |
+| SCK | GPIO 0 |
+| SCS | GPIO 1 |
+
+On the silkscreen it looks like SCK is the last pad, but it's flipped with SCS.
+
+U5 (the stock chip that drove the RF module) is cut so it doesn't fight the ESP32.
+
+**Never plug USB in while the transmitter battery is on.** On battery, update over Wi-Fi.
 
 ## Firmware
 ```bash
 cd firmware
 ./fw.sh setup          # one time: toolchain, ldproxy, espflash
+./fw.sh first          # first flash over USB
 ./fw.sh ota [host]     # build + upload over Wi-Fi, transmitter in CONFIG
-./fw.sh usb            # build + flash over USB
 ./fw.sh mode fly       # back to FLY from CONFIG
 ```
-Wi-Fi and update passwords live in `firmware/src/secrets.rs` (copy `secrets.rs.example`).
+Wi-Fi and update passwords go in `firmware/src/secrets.rs` (copy `secrets.rs.example`).
 
-**Never plug USB in while the transmitter battery is on.** On battery, update over Wi-Fi.
+## Modes
+- **FLY**: sticks -> mixer -> radio, the app works alongside
+- **SIM**: radio off, the transmitter is a Bluetooth gamepad for simulators
+- **CONFIG**: radio off, Wi-Fi on for firmware updates
 
-## Wiring
-| GPIO | Goes to |
-|---|---|
-| 0 | A7105 SCS (the pad labelled "SCK": the silkscreen has the two swapped) |
-| 1 | A7105 SCK (the pad labelled "SCS") |
-| 4 | A7105 SDIO |
-| 3 | stock PPM in |
-| 5, 6 | onboard OLED |
+Pick one with a power-on stick combo (see `firmware/src/config.rs`) or from the app's System page.
+Ten quick presses of the bind button then one more to confirm binds a receiver, so does the app.
 
 ## App
-See `app/README.md`.
+<img src="Images/Live.png" width="24%"> <img src="Images/Model.png" width="24%"> <img src="Images/Radio.png" width="24%"> <img src="Images/System.png" width="24%">
+
+```bash
+cd app
+./build_android.sh [phone ip:port]     # builds the APK, installs over wireless debugging if given a phone
+```
+Open it with the transmitter on and it connects by itself. Model has the airframe, channels, rates / expo,
+flight modes, trims, throttle and timers, Radio has stick calibration and range check. More in `app/README.md`.
+
+## Other files
+- `PROTOCOL.md`: the app link (JSON lines over Bluetooth)
+- `STOCK_RADIO.md` + `logs/`: what the stock radio sends, captured before U5 was cut
+- `tools/`: PC test client for the Bluetooth link and the hop table script
 
 ## Credits
-- [DIY-Multiprotocol-TX-Module](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module): the AFHDS 2A side of the
-  firmware is adapted from its `AFHDS2A_a7105.ino` (A7105 register table, bind sequence, hop channel calculation,
-  settings / failsafe packets, frequency fine-tuning)
-- [EdgeTX](https://github.com/EdgeTX/edgetx) / OpenTX: the expo curve shape and some of the rate presets in the app
-- [esp-idf-svc](https://github.com/esp-rs/esp-idf-svc) and [esp32-nimble](https://github.com/taks/esp32-nimble): ESP-IDF and Bluetooth from Rust
-- [Godot](https://github.com/godotengine/godot): the app
+- [DIY-Multiprotocol-TX-Module](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module): the AFHDS 2A code is adapted
+  from its `AFHDS2A_a7105.ino` (A7105 register table, bind, hop channels, settings / failsafe packets)
+- [EdgeTX](https://github.com/EdgeTX/edgetx) / OpenTX: the expo curve and some of the rate presets
+- [esp-idf-svc](https://github.com/esp-rs/esp-idf-svc), [esp32-nimble](https://github.com/taks/esp32-nimble) and [Godot](https://github.com/godotengine/godot)
 
 ## License
-- `firmware/`: GPL-3.0-or-later (`firmware/LICENSE`), because it builds on DIY-Multiprotocol-TX-Module which is GPL-3
-- Everything else (app, tools, docs, logs): MIT (`LICENSE`)
+`firmware/` is GPL-3.0-or-later since it builds on DIY-Multiprotocol-TX-Module, everything else is MIT.
