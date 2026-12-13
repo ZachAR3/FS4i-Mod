@@ -9,6 +9,8 @@ the normal receivers. An Android app sets everything up over Bluetooth.
 ## Wiring
 The board is an ESP32-C3 with the built in 0.42" OLED.
 
+![Wiring guide](Images/WiringGuide.png)
+
 - Power: a diode from the positive (top) leg of the power switch to 5V on the ESP32
 - PPM: a jumper from the far right pin of the 3 pin trainer header to GPIO 3
 - The 6 pin RF module header, left to right:
